@@ -10,8 +10,9 @@ function buildEntry(): string {
   if (entry.length < 1 || entry.length > 280) {
     throw new Error(`entry length ${entry.length} outside 1-280`);
   }
-  if (entry.split(/\s+/).length > 25) {
-    throw new Error("entry must stay within 25 words");
+  const words = entry.trim().split(/\s+/).filter(Boolean);
+  if (words.length < 1 || words.length > 25) {
+    throw new Error(`entry word count ${words.length} outside 1-25`);
   }
   return entry;
 }
